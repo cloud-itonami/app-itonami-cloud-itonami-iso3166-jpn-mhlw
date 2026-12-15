@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166JpnMhlw",
+  "ontologySha256": "90306779dd9b8370371cbef5d96a04cdf418a424cea5e685d9ed3a7225094950",
+  "ontologyMetadataSha256": "abc9a9b335d89638b959c014945f32f7b3f47895482c2362fafb5d89b4a4d3ab",
+  "sdkTreeSha256": "1cce790ab6adb998ac62d6a54544c8600fc53d4a7e9a8cde0d83ff89fcaeefab",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "005c327120d0e9a83f0aab5a20666932fa73025dbb49f1573cf2bc7b2e71d071"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2cc6c14ac60f9b2d662417409dda8041f0a0b556f427e72e99a807ee9c79a44d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "30033c09fb56dacd991d9e9084121cfff6aae37e6ab1ac2fe266fba5476a7124"
+    },
+    {
+      "path": "sdk/ontology/actions/fileThirtySixAgreement.ts",
+      "sha256": "b9c1d93458b6582b72413b315aef06728df71432f1efaefba08b8c1ff037fd10"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "81b7ee6afe5bcb3934654fc356f0fdabb58d73128bdadfcd23de825ff4f8aebf"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOperatorEntity.ts",
+      "sha256": "8ea2b3ac9d76dbb2427b96716909bff625d80917be6e95b4cba1a67852b9f908"
+    },
+    {
+      "path": "sdk/ontology/actions/reviewObligationStatus.ts",
+      "sha256": "91a8ab40f735be4c1066524a1b35f34c9ba0a4ffaeeecf421e2ab2501b5d1712"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSafetyReport.ts",
+      "sha256": "ec71b446b9c70208331cfe599266ee5c73f70045f219de466f1c4353260647da"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9dec4f1a697f192c3ef46b93ab51053952da818fa2d1a21d7e240810a3c4d514"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ffe94c26ad8d3496dfdc27930fc474e7837574c5d167bc281b7ebcb285c1014a"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceAuditLedger.ts",
+      "sha256": "e736e6ac26a37a6c7496792841ca665a671ad6184c101077bcc5cd8d0c263e61"
+    },
+    {
+      "path": "sdk/ontology/objects/InspectionOfficeJurisdiction.ts",
+      "sha256": "8ef738c25bcd805b7afcf84a3506f14d33b9fff54449e42eac95cfe8fe8b24cc"
+    },
+    {
+      "path": "sdk/ontology/objects/LaborStandardsObligation.ts",
+      "sha256": "dbfb9e83f66c9d1968d9de54192615adbf7835034d14a8ffad8fece7b0777ace"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorEntity.ts",
+      "sha256": "f7c809f7bf16faa928e79046c62c3b71e6fb397990e22d3ad59fd5ba1cea4c45"
+    },
+    {
+      "path": "sdk/ontology/objects/ThirtySixAgreement.ts",
+      "sha256": "9c8fb96bfda83fc7efb0fd5d84d2293d411896c0c6f9bb99d1f33158fd96e33a"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkplaceSafetyReport.ts",
+      "sha256": "dabd5294955d1cb96d2886aed19b22c1fc7682759b5db768bf20f6be19741cd6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
