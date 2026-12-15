@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mhlw
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mhlwlaborstandardscompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mhlw")
+  (:iri-base "https://itonami.cloud/ns/mhlw-labor-standards-compliance#")
+
+  (class :mhlw-labor-standards-compliance/LaborStandardsObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:mhlw-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :mhlw-labor-standards-compliance/obligationId)
+    (:required [:mhlw-labor-standards-compliance/obligationId :mhlw-labor-standards-compliance/obligationCode :mhlw-labor-standards-compliance/obligationTitle :mhlw-labor-standards-compliance/severityLevel :mhlw-labor-standards-compliance/isActive :mhlw-labor-standards-compliance/lastReviewedAt :mhlw-labor-standards-compliance/operatorId])
+    (:invariant "Every LaborStandardsObligation must be governed by exactly one InspectionOfficeJurisdiction and must have at least one ComplianceAuditLedger")
+    (:meaning "Governor"))
+
+  (class :mhlw-labor-standards-compliance/ThirtySixAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:mhlw-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :mhlw-labor-standards-compliance/agreementId)
+    (:required [:mhlw-labor-standards-compliance/agreementId :mhlw-labor-standards-compliance/agreementNumber :mhlw-labor-standards-compliance/overtimeHoursLimit :mhlw-labor-standards-compliance/holidayWorkHoursLimit :mhlw-labor-standards-compliance/isFiled :mhlw-labor-standards-compliance/filedAt :mhlw-labor-standards-compliance/expiryDate :mhlw-labor-standards-compliance/obligationId])
+    (:invariant "A ThirtySixAgreement cannot have isFiled set to true unless it is linked to an OperatorEntity with isPublicSectorContractor equal to true an")
+    (:meaning "Filing"))
+
+  (class :mhlw-labor-standards-compliance/WorkplaceSafetyReport
+    (:extends [:kotoba/Resource])
+    (:implements [:mhlw-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :mhlw-labor-standards-compliance/reportId)
+    (:required [:mhlw-labor-standards-compliance/reportId :mhlw-labor-standards-compliance/reportType :mhlw-labor-standards-compliance/incidentDate :mhlw-labor-standards-compliance/affectedWorkerCount :mhlw-labor-standards-compliance/isSubmitted :mhlw-labor-standards-compliance/submittedAt :mhlw-labor-standards-compliance/operatorId])
+    (:invariant "A WorkplaceSafetyReport must have affectedWorkerCount greater than or equal to zero and incidentDate strictly before submittedAt when isSubm")
+    (:meaning "Submission"))
+
+  (class :mhlw-labor-standards-compliance/ComplianceAuditLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:mhlw-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :mhlw-labor-standards-compliance/ledgerEntryId)
+    (:required [:mhlw-labor-standards-compliance/ledgerEntryId :mhlw-labor-standards-compliance/actionType :mhlw-labor-standards-compliance/actorId :mhlw-labor-standards-compliance/occurredAt :mhlw-labor-standards-compliance/isVerified :mhlw-labor-standards-compliance/verificationScore :mhlw-labor-standards-compliance/operatorId])
+    (:invariant "A ComplianceAuditLedger entry is immutable once isVerified is set to true; no subsequent action may modify occurredAt, actorId, or actionTyp")
+    (:meaning "Ledger"))
+
+  (class :mhlw-labor-standards-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:mhlw-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :mhlw-labor-standards-compliance/operatorId)
+    (:required [:mhlw-labor-standards-compliance/operatorId :mhlw-labor-standards-compliance/legalName :mhlw-labor-standards-compliance/corporateNumber :mhlw-labor-standards-compliance/workerCount :mhlw-labor-standards-compliance/isPublicSectorContractor :mhlw-labor-standards-compliance/registeredAt :mhlw-labor-standards-compliance/jurisdictionId])
+    (:invariant "An OperatorEntity must be bound to exactly one active InspectionOfficeJurisdiction at any point in time; reassignment requires a new Complia")
+    (:meaning "Binding"))
+
+  (class :mhlw-labor-standards-compliance/InspectionOfficeJurisdiction
+    (:extends [:kotoba/Resource])
+    (:implements [:mhlw-labor-standards-compliance/DomainGovernedArtifact])
+    (:primary-key :mhlw-labor-standards-compliance/jurisdictionId)
+    (:required [:mhlw-labor-standards-compliance/jurisdictionId :mhlw-labor-standards-compliance/officeName :mhlw-labor-standards-compliance/prefectureCode :mhlw-labor-standards-compliance/coverageArea :mhlw-labor-standards-compliance/isActive :mhlw-labor-standards-compliance/lastUpdatedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Labour Standards Inspection Office (労働基準監督署) jurisdictional area under MHLW that governs compliance oversight for operators in a geographic region."))
+
+  (relation :mhlw-labor-standards-compliance/operatorObligations
+    (:from :mhlw-labor-standards-compliance/OperatorEntity)
+    (:to :mhlw-labor-standards-compliance/LaborStandardsObligation)
+    (:foreign-key :mhlw-labor-standards-compliance/operatorId))
+
+  (relation :mhlw-labor-standards-compliance/obligationAgreements
+    (:from :mhlw-labor-standards-compliance/LaborStandardsObligation)
+    (:to :mhlw-labor-standards-compliance/ThirtySixAgreement)
+    (:foreign-key :mhlw-labor-standards-compliance/obligationId))
+
+  (relation :mhlw-labor-standards-compliance/operatorSafetyReports
+    (:from :mhlw-labor-standards-compliance/OperatorEntity)
+    (:to :mhlw-labor-standards-compliance/WorkplaceSafetyReport)
+    (:foreign-key :mhlw-labor-standards-compliance/operatorId))
+
+  (relation :mhlw-labor-standards-compliance/jurisdictionOversight
+    (:from :mhlw-labor-standards-compliance/InspectionOfficeJurisdiction)
+    (:to :mhlw-labor-standards-compliance/OperatorEntity)
+    (:foreign-key :mhlw-labor-standards-compliance/jurisdictionId))
+
+  (relation :mhlw-labor-standards-compliance/auditLedgerEntries
+    (:from :mhlw-labor-standards-compliance/OperatorEntity)
+    (:to :mhlw-labor-standards-compliance/ComplianceAuditLedger)
+    (:foreign-key :mhlw-labor-standards-compliance/operatorId))
+
+  (action :mhlw-labor-standards-compliance/file-thirty-six-agreement
+    (:target :mhlw-labor-standards-compliance/ThirtySixAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a 36-agreement (36協定) overtime-limit filing to the Labour Standards Inspection Office and record the filing timestamp."))
+
+  (action :mhlw-labor-standards-compliance/submit-safety-report
+    (:target :mhlw-labor-standards-compliance/WorkplaceSafetyReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "File a workplace safety or health report under Article 68 of the Labor Standards Act and mark it as submitted."))
+
+  (action :mhlw-labor-standards-compliance/register-operator-entity
+    (:target :mhlw-labor-standards-compliance/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new incorporated operator entity in the compliance ontology with corporate number and worker-count metadata."))
+
+  (action :mhlw-labor-standards-compliance/record-audit-entry
+    (:target :mhlw-labor-standards-compliance/ComplianceAuditLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit-ledger entry capturing a compliance action, decision, or governance event for MHLW traceability."))
+
+  (action :mhlw-labor-standards-compliance/review-obligation-status
+    (:target :mhlw-labor-standards-compliance/LaborStandardsObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Perform a compliance review of a Labor Standards Act obligation, updating the last-reviewed timestamp and severity assessment."))
+
+)
