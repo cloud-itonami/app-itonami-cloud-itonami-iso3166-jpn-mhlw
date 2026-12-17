@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LaborStandardsObligation } from './LaborStandardsObligation.js';
-import type { WorkplaceSafetyReport } from './WorkplaceSafetyReport.js';
-import type { InspectionOfficeJurisdiction } from './InspectionOfficeJurisdiction.js';
-import type { ComplianceAuditLedger } from './ComplianceAuditLedger.js';
+import type { Iso3166JpnMhlwConceptNode } from './Iso3166JpnMhlwConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,42 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorEntity {
+export namespace Iso3166JpnMhlwCrosswalkEdge {
   export type PropertyKeys =
-    | 'corporateNumber'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublicSectorContractor'
-    | 'jurisdictionId'
-    | 'legalName'
-    | 'operatorId'
-    | 'registeredAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workerCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly jurisdiction: $SingleLinkAccessor<InspectionOfficeJurisdiction>;
-    readonly ledgerEntries: ComplianceAuditLedger.ObjectSet;
-    readonly obligations: LaborStandardsObligation.ObjectSet;
-    readonly safetyReports: WorkplaceSafetyReport.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166JpnMhlwConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CorporateNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly corporateNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace OperatorEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublicSectorContractor'
+     *   display name: 'MappingRelation'
      */
-    readonly isPublicSectorContractor: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly operatorId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,44 +121,38 @@ export namespace OperatorEntity {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkerCount'
-     */
-    readonly workerCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorEntity, OperatorEntity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnMhlwCrosswalkEdge, Iso3166JpnMhlwCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorEntity.Props = keyof OperatorEntity.Props,
-  > = $Osdk.Instance<OperatorEntity, OPTIONS, K>;
+    K extends keyof Iso3166JpnMhlwCrosswalkEdge.Props = keyof Iso3166JpnMhlwCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166JpnMhlwCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorEntity.Props = keyof OperatorEntity.Props,
+    K extends keyof Iso3166JpnMhlwCrosswalkEdge.Props = keyof Iso3166JpnMhlwCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorEntity extends $ObjectTypeDefinition {
+export interface Iso3166JpnMhlwCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorEntity';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Iso3166JpnMhlwCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorEntity.ObjectSet;
-    props: OperatorEntity.Props;
-    linksType: OperatorEntity.Links;
-    strictProps: OperatorEntity.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'OperatorEntity';
-    description: 'An incorporated operator entity that engages with MHLW labor-standards compliance services, typically one already using cloud-itonami-iso3166-jpn for Japan market entry.';
-    displayName: 'Operator Entity';
+    objectSet: Iso3166JpnMhlwCrosswalkEdge.ObjectSet;
+    props: Iso3166JpnMhlwCrosswalkEdge.Props;
+    linksType: Iso3166JpnMhlwCrosswalkEdge.Links;
+    strictProps: Iso3166JpnMhlwCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166JpnMhlwCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-JPN-MHLW concepts to external registries.';
+    displayName: 'ISO3166-JPN-MHLW Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,33 +160,42 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jurisdiction: $ObjectMetadata.Link<InspectionOfficeJurisdiction, false>;
-      ledgerEntries: $ObjectMetadata.Link<ComplianceAuditLedger, true>;
-      obligations: $ObjectMetadata.Link<LaborStandardsObligation, true>;
-      safetyReports: $ObjectMetadata.Link<WorkplaceSafetyReport, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166JpnMhlwConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CorporateNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      corporateNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublicSectorContractor'
+       *   display name: 'MappingRelation'
        */
-      isPublicSectorContractor: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'RepositoryAnchorId'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'TargetConceptCode'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'TargetSchemeCode'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,28 +256,22 @@ export interface OperatorEntity extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkerCount'
-       */
-      workerCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorEntity';
+    rid: 'ri.Iso3166JpnMhlwCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorEntity = {
+export const Iso3166JpnMhlwCrosswalkEdge = {
   type: 'object',
-  apiName: 'OperatorEntity',
+  apiName: 'Iso3166JpnMhlwCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorEntity',
+    rid: 'ri.Iso3166JpnMhlwCrosswalkEdge',
   },
-} satisfies OperatorEntity & { internalDoNotUseMetadata: { rid: string } } as OperatorEntity;
+} satisfies Iso3166JpnMhlwCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnMhlwCrosswalkEdge;

@@ -1,6 +1,6 @@
-export { ComplianceAuditLedger } from './objects/ComplianceAuditLedger.js';
-export { InspectionOfficeJurisdiction } from './objects/InspectionOfficeJurisdiction.js';
-export { LaborStandardsObligation } from './objects/LaborStandardsObligation.js';
-export { OperatorEntity } from './objects/OperatorEntity.js';
-export { ThirtySixAgreement } from './objects/ThirtySixAgreement.js';
-export { WorkplaceSafetyReport } from './objects/WorkplaceSafetyReport.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166JpnMhlwConceptNode } from './objects/Iso3166JpnMhlwConceptNode.js';
+export { Iso3166JpnMhlwCrosswalkEdge } from './objects/Iso3166JpnMhlwCrosswalkEdge.js';
+export { Iso3166JpnMhlwReceipt } from './objects/Iso3166JpnMhlwReceipt.js';
+export { Iso3166JpnMhlwSchemeEntry } from './objects/Iso3166JpnMhlwSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LaborStandardsObligation } from './LaborStandardsObligation.js';
+import type { Iso3166JpnMhlwSchemeEntry } from './Iso3166JpnMhlwSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ThirtySixAgreement {
+export namespace Iso3166JpnMhlwReceipt {
   export type PropertyKeys =
-    | 'agreementId'
-    | 'agreementNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expiryDate'
-    | 'filedAt'
     | 'governanceStatus'
-    | 'holidayWorkHoursLimit'
-    | 'isFiled'
-    | 'obligationId'
-    | 'overtimeHoursLimit'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly obligation: $SingleLinkAccessor<LaborStandardsObligation>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166JpnMhlwSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgreementId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agreementId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'AgreementNumber'
-     */
-    readonly agreementNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,45 +64,45 @@ export namespace ThirtySixAgreement {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiryDate'
-     */
-    readonly expiryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FiledAt'
-     */
-    readonly filedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HolidayWorkHoursLimit'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly holidayWorkHoursLimit: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFiled'
+     *   display name: 'ReceiptId'
      */
-    readonly isFiled: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ObligationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly obligationId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OvertimeHoursLimit'
+     *   display name: 'RootCid'
      */
-    readonly overtimeHoursLimit: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +115,44 @@ export namespace ThirtySixAgreement {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ThirtySixAgreement, ThirtySixAgreement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnMhlwReceipt, Iso3166JpnMhlwReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ThirtySixAgreement.Props = keyof ThirtySixAgreement.Props,
-  > = $Osdk.Instance<ThirtySixAgreement, OPTIONS, K>;
+    K extends keyof Iso3166JpnMhlwReceipt.Props = keyof Iso3166JpnMhlwReceipt.Props,
+  > = $Osdk.Instance<Iso3166JpnMhlwReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ThirtySixAgreement.Props = keyof ThirtySixAgreement.Props,
+    K extends keyof Iso3166JpnMhlwReceipt.Props = keyof Iso3166JpnMhlwReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ThirtySixAgreement extends $ObjectTypeDefinition {
+export interface Iso3166JpnMhlwReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ThirtySixAgreement';
-  primaryKeyApiName: 'agreementId';
+  apiName: 'Iso3166JpnMhlwReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ThirtySixAgreement.ObjectSet;
-    props: ThirtySixAgreement.Props;
-    linksType: ThirtySixAgreement.Links;
-    strictProps: ThirtySixAgreement.StrictProps;
-    requiredProps: 'agreementId';
-    apiName: 'ThirtySixAgreement';
-    description: 'A 36-agreement (36協定) filing record under the Labor Standards Act, documenting overtime-limit agreements between employers and labor unions.';
-    displayName: '36 Agreement (36協定)';
+    objectSet: Iso3166JpnMhlwReceipt.ObjectSet;
+    props: Iso3166JpnMhlwReceipt.Props;
+    linksType: Iso3166JpnMhlwReceipt.Links;
+    strictProps: Iso3166JpnMhlwReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166JpnMhlwReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-JPN-MHLW.';
+    displayName: 'ISO3166-JPN-MHLW Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +160,24 @@ export interface ThirtySixAgreement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      obligation: $ObjectMetadata.Link<LaborStandardsObligation, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166JpnMhlwSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'agreementId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgreementId'
+       *   display name: 'CanonicalTargetId'
        */
-      agreementId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AgreementNumber'
-       */
-      agreementNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,45 +199,45 @@ export interface ThirtySixAgreement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiryDate'
-       */
-      expiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FiledAt'
-       */
-      filedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HolidayWorkHoursLimit'
+       *   display name: 'OntologyVerificationState'
        */
-      holidayWorkHoursLimit: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFiled'
+       *   display name: 'ReceiptId'
        */
-      isFiled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObligationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      obligationId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OvertimeHoursLimit'
+       *   display name: 'RootCid'
        */
-      overtimeHoursLimit: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +250,28 @@ export interface ThirtySixAgreement extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ThirtySixAgreement';
+    rid: 'ri.Iso3166JpnMhlwReceipt';
     status: 'ACTIVE';
-    titleProperty: 'agreementId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ThirtySixAgreement = {
+export const Iso3166JpnMhlwReceipt = {
   type: 'object',
-  apiName: 'ThirtySixAgreement',
+  apiName: 'Iso3166JpnMhlwReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'agreementId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ThirtySixAgreement',
+    rid: 'ri.Iso3166JpnMhlwReceipt',
   },
-} satisfies ThirtySixAgreement & { internalDoNotUseMetadata: { rid: string } } as ThirtySixAgreement;
+} satisfies Iso3166JpnMhlwReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnMhlwReceipt;
