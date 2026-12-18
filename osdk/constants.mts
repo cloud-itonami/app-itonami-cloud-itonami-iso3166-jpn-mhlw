@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mhlw" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.mhlwlaborstandardscompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166jpnmhlw" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166JpnMhlw" as const;
-export const ONTOLOGY_DISPLAY_NAME = "MHLW Labor-Standards Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for navigating Labor Standards Act (労働基準法) compliance obligations under MHLW's Labour Standards Inspection Office (労働基準監督署), covering 36-agreement overtime filings, workplace safety reporting" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/mhlw-labor-standards-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-JPN-MHLW Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-JPN-MHLW: cloud-itonami-iso3166-jpn-mhlw" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166JpnMhlwToRepositoryAnchor",
+    "fromObject": "Iso3166JpnMhlwSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166JpnMhlwToCanonicalParent",
+    "fromObject": "Iso3166JpnMhlwSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-jpn-mhlw-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "LaborStandardsObligation": "obligationId",
-  "ThirtySixAgreement": "agreementId",
-  "WorkplaceSafetyReport": "reportId",
-  "ComplianceAuditLedger": "ledgerEntryId",
-  "OperatorEntity": "operatorId",
-  "InspectionOfficeJurisdiction": "jurisdictionId"
+  "Iso3166JpnMhlwSchemeEntry": "schemeEntryId",
+  "Iso3166JpnMhlwConceptNode": "conceptNodeId",
+  "Iso3166JpnMhlwCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166JpnMhlwReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "file-thirty-six-agreement": {
-    "objectType": "ThirtySixAgreement",
-    "primaryKey": "agreementId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166JpnMhlwSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "submit-safety-report": {
-    "objectType": "WorkplaceSafetyReport",
-    "primaryKey": "reportId"
+  "register-concept-node": {
+    "objectType": "Iso3166JpnMhlwConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "register-operator-entity": {
-    "objectType": "OperatorEntity",
-    "primaryKey": "operatorId"
-  },
-  "record-audit-entry": {
-    "objectType": "ComplianceAuditLedger",
-    "primaryKey": "ledgerEntryId"
-  },
-  "review-obligation-status": {
-    "objectType": "LaborStandardsObligation",
-    "primaryKey": "obligationId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166JpnMhlwCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitSafetyReport {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    affectedWorkerCount: {
-      displayName: 'AffectedWorkerCount';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,41 +59,35 @@ export namespace submitSafetyReport {
       nullable: false;
       type: 'string';
     };
-    incidentDate: {
-      displayName: 'IncidentDate';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
-    isSubmitted: {
-      displayName: 'IsSubmitted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    operatorId: {
-      displayName: 'OperatorId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    reportId: {
-      displayName: 'ReportId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reportType: {
-      displayName: 'ReportType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    submittedAt: {
-      displayName: 'SubmittedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +104,16 @@ export namespace submitSafetyReport {
   };
 
   /**
-   * File a workplace safety or health report under Article 68 of the Labor Standards Act and mark it as submitted.
+   * Deterministically register a ISO3166-JPN-MHLW concept node from the official codebook.
    */
   export interface Params {
-    readonly affectedWorkerCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,15 @@ export namespace submitSafetyReport {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly incidentDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isSubmitted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportType: ActionParam.PrimitiveType<'string'>;
-
-    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace submitSafetyReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * File a workplace safety or health report under Article 68 of the Labor Standards Act and mark it as submitted.
+     * Deterministically register a ISO3166-JPN-MHLW concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitSafetyReport.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitSafetyReport.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * File a workplace safety or health report under Article 68 of the Labor Standards Act and mark it as submitted.
+ * Deterministically register a ISO3166-JPN-MHLW concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} affectedWorkerCount
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} incidentDate
- * @param {ActionParam.PrimitiveType<"boolean">} [isSubmitted]
- * @param {ActionParam.PrimitiveType<"string">} [operatorId]
- * @param {ActionParam.PrimitiveType<"string">} reportId
- * @param {ActionParam.PrimitiveType<"string">} reportType
- * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitSafetyReport extends ActionDefinition<submitSafetyReport.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitSafetyReport';
-    description: 'File a workplace safety or health report under Article 68 of the Labor Standards Act and mark it as submitted.';
-    displayName: 'Submit Workplace Safety Report';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-JPN-MHLW concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      WorkplaceSafetyReport: {
+      Iso3166JpnMhlwConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitSafetyReport.ParamsDefinition;
-    rid: 'ri.action.submit-safety-report';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-safety-report';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: submitSafetyReport.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'submitSafetyReport';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'submit-safety-report';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitSafetyReport: submitSafetyReport = {
-  apiName: 'submitSafetyReport',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'submit-safety-report',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
